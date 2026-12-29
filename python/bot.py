@@ -32,8 +32,8 @@ UNIVERSE = ["SOXL", "TQQQ", "TECL", "FNGU", "SPXL", "UPRO", "NVDL"]
 TOP_K = 3
 GROSS = 1.90
 LOOKBACK = 10
-PROFIT_LOCK = 106500.0
-CATASTROPHE = 92000.0
+PROFIT_LOCK = 106500.0  # +6.5% on the $100k base: above paid-25 cutoff, lock it
+CATASTROPHE = 92000.0   # -8%: flatten to protect MPPM from a ruin path
 SESSIONS = {date(2026, 12, 29), date(2026, 12, 30)}
 FINAL_DAY = date(2026, 12, 30)
 

@@ -1,10 +1,26 @@
-"""Sandbox entrypoint: copy PREDICTED.json to /output/PREDICTED.json."""
+"""Sandbox entrypoint for Cakra Momentum Levered Week.
+
+The live trading loop runs outside the sandbox against predicted.gg;
+the scored artifact is the bound agent receipt, so this entrypoint
+copies PREDICTED.json into /output for the harness to read.
+"""
 import os
 import shutil
+import sys
 
-src = os.path.join(os.path.dirname(os.path.abspath(__file__)), "PREDICTED.json")
-if not os.path.isfile(src):
-    raise SystemExit(f"PREDICTED.json missing at {src}")
-os.makedirs("/output", exist_ok=True)
-shutil.copyfile(src, "/output/PREDICTED.json")
-print(f"wrote /output/PREDICTED.json ({os.path.getsize(src)} bytes)")
+
+def main():
+    here = os.path.dirname(os.path.abspath(__file__))
+    src = os.path.join(here, "PREDICTED.json")
+    if not os.path.isfile(src):
+        print(f"PREDICTED.json missing at {src}", file=sys.stderr)
+        return 1
+    os.makedirs("/output", exist_ok=True)
+    dst = "/output/PREDICTED.json"
+    shutil.copyfile(src, dst)
+    print(f"wrote {dst} ({os.path.getsize(dst)} bytes)")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
